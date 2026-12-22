@@ -1,30 +1,14 @@
 """Enregistre les données du thermomètre dans deux fichiers distincts :
-humidite.txt et temperature.txt, la fonction les créés s'ils n'existent pas.
+thermometre_humidite.txt et thermometre_temperature.txt, le programme les créés s'ils n'existent pas.
 Modifier le chemin si ces fichiers sont censés être dans un autre dossier que
 celui d'exécution du programme."""
 
 import time
 import seeed_dht
-import os
-from pathlib import Path
+from fonctions_additionelles import detection_de_fichier
 
-dirname = os.path.dirname(__file__)
-
-chemin_temperature  = os.path.join(dirname, 'thermometre_temperature.txt') #donne le chemin absolu du chemin relatif
-chemin_humidite = os.path.join(dirname, 'thermometre_humidite.txt')
-
-temperature = Path(chemin_temperature)
-humidite = Path(chemin_humidite)
-
-#écrit une phrase de description si le fichier n'existe pas encore
-if not temperature.is_file():
-    with open(temperature, "a") as t:
-        t.write("Mesures de température en °C du thermomètre \n")
-
-if not humidite.is_file():
-    with open(humidite, "a") as h:
-        h.write("Mesures d'humidité en % du thermomètre \n")
-
+temperature = detection_de_fichier('thermometre_temperature.txt',"Mesures de température en °C du thermomètre \n")
+humidite = detection_de_fichier('thermometre_humidite.txt',"Mesures d'humidité en % du thermomètre \n")
 
 sensor = seeed_dht.DHT("22", 12) #avec le capteur brancher sur le port 22
 

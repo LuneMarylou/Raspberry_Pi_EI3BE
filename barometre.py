@@ -4,20 +4,10 @@ Modifier le chemin si ces fichiers sont censés être dans un autre dossier que
 celui d'exécution du programme."""
 import DPS
 import seeed_dht
-import os
-from pathlib import Path
 from time import sleep
+from fonctions_additionelles import detection_de_fichier
 
-dirname = os.path.dirname(__file__)
-
-chemin_pression = os.path.join(dirname, 'barometre_pression.txt') #donne le chemin absolu du chemin relatif
-
-pression = Path(chemin_pression)
-
-#écrit une phrase de description si le fichier n'existe pas encore
-if not pression.is_file():
-    with open(pression, "a") as pr:
-        pr.write("Mesures de pression en Pa du baromètre \n")
+pression = detection_de_fichier('barometre_pression.txt',"Mesures de pression en Pa du baromètre \n")
 
 dps310 = DPS.DPS()
 

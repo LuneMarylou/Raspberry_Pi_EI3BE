@@ -10,20 +10,20 @@ from pathlib import Path
 
 dirname = os.path.dirname(__file__)
 
-chemin_temperature  = os.path.join(dirname, 'themometre_temperature.txt') #donne le chemin absolu du chemin relatif
-chemin_humidite = os.path.join(dirname, 'themometre_humidite.txt')
+chemin_temperature  = os.path.join(dirname, 'thermometre_temperature.txt') #donne le chemin absolu du chemin relatif
+chemin_humidite = os.path.join(dirname, 'thermometre_humidite.txt')
 
 temperature = Path(chemin_temperature)
 humidite = Path(chemin_humidite)
 
 #écrit une phrase de description si le fichier n'existe pas encore
 if not temperature.is_file():
-    with open(temperature, "a") as f:
-        f.write("Mesures de température en °C du thermomètre \n")
+    with open(temperature, "a") as t:
+        t.write("Mesures de température en °C du thermomètre \n")
 
 if not humidite.is_file():
-    with open(humidite, "a") as f:
-        f.write("Mesures d'humidité en % du thermomètre \n")
+    with open(humidite, "a") as h:
+        h.write("Mesures d'humidité en % du thermomètre \n")
 
 
 sensor = seeed_dht.DHT("22", 12) #avec le capteur brancher sur le port 22

@@ -5,6 +5,7 @@ celui d'exécution du programme."""
 
 import time
 import seeed_dht
+import os
 from pathlib import Path
 
 dirname = os.path.dirname(__file__)
@@ -32,13 +33,15 @@ print("Les données de température et humidité sont en train d'être enrigstre
 try:
     while True:
         humi, temp = sensor.read()
-        with open(temperature, "a") as f:
-            f.write(str(temp:.1f),"\n")
+        with open(temperature, "a") as t:
+            t.write('{1:.1f}'.format(sensor.dht_type, humi, temp))
+            t.write('\n')
 
-        with open(humidite, "a") as f:
-            f.write(str(humi:.1f),"\n")
+        with open(humidite, "a") as h:
+            h.write('{2:.1f}'.format(sensor.dht_type, humi, temp))
+            h.write('\n')
 
-        time.sleep(1)
+        time.sleep(1) #à modifier à l'avenir éventuellement
 
 except KeyboardInterrupt:
-    print("\n")
+    print("Fin de prise des données.")

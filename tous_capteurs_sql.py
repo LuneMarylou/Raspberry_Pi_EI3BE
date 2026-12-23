@@ -1,0 +1,34 @@
+"""Ecriture directement dans la base de donnée. Pour l'instant la table est
+data(temperature, humidite, pression)."""
+
+from fonctions_additionelles import detection_de_fichier
+import sqlite3
+
+data = detection_de_fichier2('data.db')
+con = sqlite3.connect(data)
+cur = con.cursor()
+
+
+try:
+    while True:
+
+
+        humi, temp = sensor.read()
+        temperature = '{1:.1f}'.format(sensor.dht_type, humi, temp)
+        humidite = '{2:.1f}'.format(sensor.dht_type, humi, temp)
+
+
+        scaled_p = dps310.calcScaledPressure()
+        scaled_t = dps310.calcScaledTemperature()
+        pression = dps310.calcCompPressure(scaled_p, scaled_t)
+
+
+        the_data = [temperature,humidite,pression]
+        cur.executemany("INSERT INTO data VALUES(?, ?, ?)", the_data)
+        con.commit()
+
+        time.sleep(1) #à modifier à l'avenir éventuellement
+
+except KeyboardInterrupt:
+    print("Fin de prise des données.")
+    con.close()

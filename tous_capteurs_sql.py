@@ -4,7 +4,7 @@ data(temperature, humidite, pression)."""
 from fonctions_additionelles import detection_de_fichier2
 import sqlite3
 import DPS
-from time import sleep
+import time
 import seeed_dht
 
 data = detection_de_fichier2('data.db')
@@ -13,6 +13,8 @@ cur = con.cursor()
 
 sensor = seeed_dht.DHT("22", 12)
 dps310 = DPS.DPS()
+
+print("En train d'écrire la pression du baromètre, presser Ctrl + C pour quitter")
 
 try:
     while True:
@@ -25,10 +27,11 @@ try:
 
         scaled_p = dps310.calcScaledPressure()
         scaled_t = dps310.calcScaledTemperature()
-        pression = dps310.calcCompPressure(scaled_p, scaled_t)
+        pression = round(dps310.calcCompPressure(scaled_p, scaled_t),1)
 
 
-        the_data = [temperature,humidite,pression]
+        the_data = [(temperature,humidite,pression)]
+        print(the_data)
         cur.executemany("INSERT INTO data VALUES(?, ?, ?)", the_data)
         con.commit()
 

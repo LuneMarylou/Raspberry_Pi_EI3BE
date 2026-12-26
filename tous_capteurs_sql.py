@@ -1,13 +1,18 @@
 """Ecriture directement dans la base de donnée. Pour l'instant la table est
 data(temperature, humidite, pression)."""
 
-from fonctions_additionelles import detection_de_fichier
+from fonctions_additionelles import detection_de_fichier2
 import sqlite3
+import DPS
+from time import sleep
+import seeed_dht
 
 data = detection_de_fichier2('data.db')
 con = sqlite3.connect(data)
 cur = con.cursor()
 
+sensor = seeed_dht.DHT("22", 12)
+dps310 = DPS.DPS()
 
 try:
     while True:

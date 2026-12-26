@@ -36,7 +36,7 @@ def detection_de_fichier2(nom_fichier : str) -> str :
 
     #écrit une phrase de description si le fichier n'existe pas encore
     if not fichier.is_file():
-        con = sqlite3.connect("tutorial.db")
+        con = sqlite3.connect(nom_fichier)
         cur = con.cursor()
         cur.execute("CREATE TABLE data(temperature, humidite, pression)")
 

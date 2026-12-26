@@ -1,5 +1,5 @@
 """Enregistre les données du baromètre dans le fichier suivant :
-barometre_pression.txt, le programme le créé s'ils n'existe pas.
+barometre_pression.txt, le programme le créé s'il n'existe pas.
 Modifier le chemin si ces fichiers sont censés être dans un autre dossier que
 celui d'exécution du programme."""
 import DPS

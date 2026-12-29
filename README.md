@@ -5,3 +5,4 @@ Ces capteurs sont les suivants : Capteur de température et humidité, un GPS et
 - Python_Capteurs_final -> Fichier avec la version des fichiers la plus à jour 
 - Version_1 -> Version originale des fichiers
 - Tests n all -> Différents tests
+- Server -> Fichiers du site internet

@@ -1,0 +1,41 @@
+* {
+  background-color: #2b2b2b;
+  color : white;
+  font-size: 125%;
+}
+
+h1 {
+  color : #73420e ;
+  background-color: #eddd51;
+  font-family: Montserrat, Georgia;
+  text-align: center;
+  font-weight: bold;
+  font-size: 150%;
+}
+
+button{
+  cursor : pointer;
+}
+
+
+
+.bouton{
+  background-color: #6f90d9;
+  width: 100px;
+  height: 45px;
+  padding : 4px;
+  border-radius: 25%;
+  font-size: 75%;
+  cursor: pointer;
+}
+
+.infotext {
+  display: inline-block;
+  font-size: 95%;
+
+}
+
+.content{
+  display: flex;
+  margin-bottom: 10px;
+}

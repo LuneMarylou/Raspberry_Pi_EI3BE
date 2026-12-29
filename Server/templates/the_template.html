@@ -1,0 +1,33 @@
+<!doctype html>
+
+<html>
+  <head>
+      <link rel = "stylesheet" href="static/css/og_style.css">
+      <title> {{title}} </title>
+  </head>
+  <body>
+      <div id= "presentation">
+        <h1> Vous êtes sur la page : {{explication.page}} ! </h1>
+        <a>{{explication.para}}</a>
+      </div>
+
+      {% if home %}
+        <div id = "content">
+          <h2>Liste des liens disponibles :</h2>
+
+          <form id="form_to_data" action="/data" method="get" target="_self">
+            <input type="submit" value="Data" id="bouton_to_data" class="bouton"/>
+            <span class="infotext">Les données renvoyées par le capteur</span>
+          </form>
+
+
+          <form id="form_to_about" action="/about" method="get" target="_self">
+            <input type="submit" value="About" id="bouton_to_about" class="bouton"/>
+            <span class="infotext">Des informations sur le projet</span>
+          </form>
+
+        </div>
+      {% endif %}
+
+  </body>
+</html>
